@@ -246,7 +246,7 @@ On a 96 core EC2 r8g.24xlarge-metal (Graviton-4) instance, the same takes 2 minu
 
 ## Results
 
-With cvc4 1.4.0 and ethos 0.2.4, the results are:
+With cvc4 1.5.0 and ethos 0.3.0 the results are:
 
 ```
 cvc5 result:  unsat   (6098 proofs)
