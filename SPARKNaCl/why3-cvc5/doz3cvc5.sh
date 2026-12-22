@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 for I in *.smt2
 do
    RZ=`z3 -T:5 $I`
