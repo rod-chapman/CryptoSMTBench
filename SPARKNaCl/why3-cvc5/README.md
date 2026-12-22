@@ -109,7 +109,7 @@ That leaves 5 "hard ones" - listed in the file `hardones.txt` in this directory.
 All 5 come from just one function in the Ed25519 signing algorithm `SPARKNaCl.Sign.ModL` - one
 of the most complex bits of code in the library. See [sources here](https://github.com/rod-chapman/SPARKNaCl/blob/8e3cc2e6a67826cbfb1e36559238e03cb024a706/src/sparknacl-sign.adb#L240)
 
-# CVC5 5-way portfolio
+# CVC5 portfolio
 
 With cvc5 1.4.0, a portfolio of 5 sets of command-line options was required to prove the final "hard ones".
 
