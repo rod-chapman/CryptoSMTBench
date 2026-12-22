@@ -8,13 +8,13 @@ performance of cvc5 with z3 on these examples
 
 CBMC: 6.11.0
 
-Z3: 5.3.1 master @ 310a6668c
+Z3: 5.3.1, 5.5.0
 
-cvc5: 1.4.2 (static shared GPL)
+cvc5: 1.4.2 and 1.5.0 (static shared GPL)
 
 GNU parallel: 20250122 (get from Homebrew on macOS or apt-get on Linux)
 
-All running on Apple Silicon M5 Pro/macOS 26.7.1
+All running on Apple Silicon M5 Pro/macOS 26.7.4
 
 ## Reproducing the files
 
@@ -47,7 +47,7 @@ reads:
 for I in *.smt2
 do
    RZ=`z3 -T:20 $I`
-   R5=`cvc5 --tlimit=20000 --arrays-exp --enum-inst $I`
+   R5=`cvc5 --tlimit=20000 --arrays-exp --no-fmf-bound $I`
    echo $I "z" $RZ "c" $R5
    echo $I "z" $RZ "c" $R5 >>resboth.txt
 done
@@ -55,11 +55,25 @@ done
 
 Results are in `resboth.txt`
 
-With those options, an analysis of those results yields
+With those options and cvc5 1.4.2 and z3 5.3.1, an analysis of those results yields
 
 ```
 z3   unsat cvc5 unsat:   125
 z3   unsat cvc5 timeout:  21
+z3 timeout cvc5 unsat:     6
+z3 timeout cvc5 timeout:   6
+
+z3   unsat cvc5 unknown:   0
+z3 timeout cvc5 unknown:   0
+
+Total: 158
+```
+
+With cvc5 1.5.0 and z3 5.5.0, we get:
+
+```
+z3   unsat cvc5 unsat:   124
+z3   unsat cvc5 timeout:  22
 z3 timeout cvc5 unsat:     6
 z3 timeout cvc5 timeout:   6
 

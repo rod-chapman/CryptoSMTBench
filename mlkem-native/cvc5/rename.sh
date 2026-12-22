@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 for I in *.smtcp
 do
    J=`basename $I .smtcp`
