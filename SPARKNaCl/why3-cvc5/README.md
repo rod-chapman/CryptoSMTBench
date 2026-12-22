@@ -63,7 +63,7 @@ Results are in `res1.4.0.txt`.
 
 ### cvc5 1.5.0
 
-With default options, cvc5 1.5.0  finds "unsat" on 6081 (+30 over 1.4.0) of these, with 17 timing out,
+With default options, cvc5 1.5.0  finds "unsat" on 6081 (+39 over 1.4.0) of these, with 17 timing out,
 Results are in `res1.5.0.txt`.
 
 # Conclusions (so far...)
